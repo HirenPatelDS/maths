@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divisibility Rules — Interactive Notebook</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --accent: #22d3ee;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    nav {
+      background: var(--card);
+      width: 220px;
+      padding: 1rem;
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+    nav h2 {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    nav a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      margin-bottom: .6rem;
+      font-size: .9rem;
+      transition: .2s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    section h2 {
+      color: var(--accent);
+    }
+    .example, .practice {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .practice button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-right: 8px;
+      padding: .5rem 1rem;
+      cursor: pointer;
+    }
+    .practice button:hover {
+      background: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>Navigation</h2>
+    <a href="#rule2">Rule of 2</a>
+    <a href="#rule3">Rule of 3</a>
+    <a href="#rule4">Rule of 4</a>
+    <a href="#rule5">Rule of 5</a>
+    <a href="#rule6">Rule of 6</a>
+    <a href="#rule7">Rule of 7</a>
+    <a href="#rule8">Rule of 8</a>
+  </nav>
+  <main>
+    <h1>Divisibility Rules — Interactive Notes</h1>
+
+    <section id="rule2">
+      <h2>Rule of 2</h2>
+      <p>If the last digit is even (0, 2, 4, 6, 8), the number is divisible by 2.</p>
+      <div class="example">
+        <strong>Examples:</strong>
+        <ul>
+          <li>468 → divisible ✅</li>
+          <li>57 → not divisible ❌</li>
+        </ul>
+      </div>
+      <div class="practice">
+        <strong>Practice:</strong>
+        <p id="q2">Is 354 even?</p>
+        <button onclick="checkAnswer(2,true)">Yes</button>
+        <button onclick="checkAnswer(2,false)">No</button>
+        <p id="f2"></p>
+      </div>
+    </section>
+
+    <section id="rule3">
+      <h2>Rule of 3</h2>
+      <p>If the sum of digits is divisible by 3, the number is divisible by 3.</p>
+      <div class="example">
+        <strong>Examples:</strong>
+        <ul>
+          <li>777 → 7+7+7 = 21 → divisible ✅</li>
+          <li>148 → 1+4+8 = 13 → not divisible ❌</li>
+        </ul>
+      </div>
+      <div class="practice">
+        <strong>Practice:</strong>
+        <p id="q3">Is 765242 divisible by 3?</p>
+        <button onclick="checkAnswer(3,false)">No</button>
+        <button onclick="checkAnswer(3,true)">Yes</button>
+        <p id="f3"></p>
+      </div>
+    </section>
+
+    <section id="rule4">
+      <h2>Rule of 4</h2>
+      <p>If the last two digits form a number divisible by 4, the whole number is divisible by 4.</p>
+      <div class="example">
+        <strong>Examples:</strong>
+        <ul>
+          <li>39216 → 16 ÷ 4 = 4 ✅</li>
+          <li>734 → 34 ÷ 4 = 8.5 ❌</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rule5">
+      <h2>Rule of 5</h2>
+      <p>If the last digit is 0 or 5, the number is divisible by 5.</p>
+      <div class="example">
+        <strong>Examples:</strong>
+        <ul>
+          <li>3255 → ✅</li>
+          <li>2131 → ❌</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rule6">
+      <h2>Rule of 6</h2>
+      <p>If a number is divisible by both 2 and 3, it is divisible by 6.</p>
+      <div class="example">
+        <strong>Examples:</strong>
+        <ul>
+          <li>132 → divisible ✅</li>
+          <li>39122 → not divisible ❌</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rule7">
+      <h2>Rule of 7</h2>
+      <p>Double the last digit and subtract it from the remaining number. If the result is divisible by 7, the original number is divisible by 7.</p>
+      <div class="example">
+        <strong>Examples:</strong>
+        <ul>
+          <li>203 → 20 − 6 = 14 ✅</li>
+          <li>357 → 35 − 14 = 21 ✅</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rule8">
+      <h2>Rule of 8</h2>
+      <p>If the last three digits form a number divisible by 8, the whole number is divisible by 8.</p>
+      <div class="example">
+        <strong>Examples:</strong>
+        <ul>
+          <li>7352 → 352 ÷ 8 = 44 ✅</li>
+          <li>1234 → 234 ÷ 8 = 29.25 ❌</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function checkAnswer(rule, ans) {
+      const feedback = document.getElementById('f' + rule);
+      if ((rule === 2 && ans === true) || (rule === 3 && ans === false)) {
+        feedback.innerHTML = '✅ Correct!';
+        feedback.style.color = '#22c55e';
+      } else {
+        feedback.innerHTML = '❌ Wrong!';
+        feedback.style.color = '#ef4444';
+      }
+    }
+  </script>
+</body>
+</html>
